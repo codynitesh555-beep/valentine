@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💝</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        background:
+            radial-gradient(circle at top left, #fdeff9, transparent 40%),
+            radial-gradient(circle at bottom right, #ecf2ff, transparent 40%),
+            linear-gradient(135deg, #fdfbfb, #e6f0ff);
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(8px);
+        padding: 42px;
+        border-radius: 24px;
+        text-align: center;
+        width: 390px;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        font-weight: 500;
+        margin-bottom: 22px;
+        color: #444;
+    }
+
+    .main-img {
+        width: 100%;
+        border-radius: 20px;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 90px;
+    }
+
+    button {
+        border: none;
+        cursor: pointer;
+        border-radius: 16px;
+        padding: 14px 30px;
+        font-size: 18px;
+    }
+
+    .yes {
+        background: linear-gradient(135deg, #f6a1b4, #f08fa2);
+        color: white;
+        font-size: 26px;
+        box-shadow: 0 10px 20px rgba(240,143,162,0.4);
+    }
+
+    .no {
+        background: #e6e6e6;
+        color: #555;
+        font-size: 13px;
+        position: fixed;
+        top: 60%;
+        left: 60%;
+        z-index: 1;
+        pointer-events: auto;
+    }
+
+    /* Celebration */
+    .celebrate {
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background:
+            radial-gradient(circle at top, #fff1f5, transparent 40%),
+            linear-gradient(135deg, #fdfcfb, #f3e7e9);
+        color: #444;
+    }
+
+    .celebrate img {
+        width: 330px;
+        border-radius: 22px;
+        margin-top: 25px;
+    }
+
+    /* NO screen */
+    .no-page {
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background:
+            radial-gradient(circle, #fcefee, #f8d7da);
+        text-align: center;
+        color: #444;
+        padding: 20px;
+    }
+
+    .no-page img {
+        width: 300px;
+        border-radius: 20px;
+        margin-top: 20px;
+    }
+
+    a {
+        color: #f08fa2;
+        text-decoration: none;
+        font-size: 17px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Will you be my Valentine? 🌷</h1>
+
+    <!-- Calm gift / flower image -->
+    <img
+      src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7"
+      class="main-img"
+      alt="gift"
+    >
+
+    <div class="buttons">
+        <button class="yes" onclick="yesClicked()">YES 💝</button>
+    </div>
+</div>
+
+<button class="no" id="noBtn">NO</button>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    let vx = 3 + Math.random() * 2; // speed X
+    let vy = 3 + Math.random() * 2; // speed Y;
+
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    // GAME-STYLE continuous movement
+    function moveNoButton() {
+        x += vx;
+        y += vy;
+
+        if (x <= 0 || x >= window.innerWidth - 80) vx *= -1;
+        if (y <= 0 || y >= window.innerHeight - 40) vy *= -1;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        requestAnimationFrame(moveNoButton);
+    }
+
+    moveNoButton();
+
+    // If NO somehow clicked 😌
+    noBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+            <div class="no-page">
+                <div>
+                    <h1>That was impressive 😳</h1>
+                    <p>But I still think YES suits you better 💗</p>
+                    <p><a href="#" onclick="location.reload()">Try again 🌸</a></p>
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+                </div>
+            </div>
+        `;
+    });
+
+    // YES clicked 💖
+    function yesClicked() {
+        document.body.innerHTML = `
+            <div class="celebrate">
+                <h1>You just made this day special 💕</h1>
+                <h2>So… where shall we celebrate it? ☕🌆🌷</h2>
+                <img src="https://images.unsplash.com/photo-1495567720989-cebdbdd97913">
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
+
+
+
